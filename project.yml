@@ -37,7 +37,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.decentespresso.cookbooks
         # the app's name everywhere (Finder, the Mac menu bar, the Dock, the home screen); the Swift
         # module keeps the short name
-        PRODUCT_NAME: Decent Cookbooks
+        PRODUCT_NAME: Indian Cooking
         PRODUCT_MODULE_NAME: Cookbooks
         TARGETED_DEVICE_FAMILY: "1,2,6"
         SUPPORTS_MACCATALYST: YES

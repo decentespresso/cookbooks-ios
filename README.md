@@ -1,4 +1,4 @@
-# Decent Cookbooks for iPhone, iPad and Mac
+# Indian Cooking: the Decent Cookbooks app for iPhone, iPad and Mac
 
 A native SwiftUI app of [Decent Cookbooks](https://decentespresso.com/cookbooks/indian/): Indian dishes and spice mixtures from six cookbooks, every ingredient in grams, each dish's masalas weighed spice by spice. It is built the same way as [Decent Cocktails](https://github.com/decentespresso/cocktails-ios).
 

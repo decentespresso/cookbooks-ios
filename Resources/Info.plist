@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>Decent Cookbooks</string>
+	<string>Indian Cooking</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -39,7 +39,7 @@
 		<true/>
 	</dict>
 	<key>NSBluetoothAlwaysUsageDescription</key>
-	<string>Decent Cookbooks connects to your Half Decent Scale to weigh each ingredient of a recipe.</string>
+	<string>Indian Cooking connects to your Half Decent Scale to weigh each ingredient of a recipe.</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>Archivo.ttf</string>

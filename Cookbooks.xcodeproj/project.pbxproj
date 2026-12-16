@@ -397,7 +397,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.decentespresso.cookbooks;
 				PRODUCT_MODULE_NAME = Cookbooks;
-				PRODUCT_NAME = "Decent Cookbooks";
+				PRODUCT_NAME = "Indian Cooking";
 				SDKROOT = iphoneos;
 				SUPPORTS_MACCATALYST = YES;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
@@ -481,7 +481,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.decentespresso.cookbooks;
 				PRODUCT_MODULE_NAME = Cookbooks;
-				PRODUCT_NAME = "Decent Cookbooks";
+				PRODUCT_NAME = "Indian Cooking";
 				SDKROOT = iphoneos;
 				SUPPORTS_MACCATALYST = YES;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
