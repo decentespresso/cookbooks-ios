@@ -1,0 +1,516 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		046552374EC2BF37B506FC2A /* Section.swift in Sources */ = {isa = PBXBuildFile; fileRef = B851958EC3A5C6D185DA79F6 /* Section.swift */; };
+		0CFD6A0A7869B021D1617E8B /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5BF04E0E7F7A7F813DE7ADE /* Components.swift */; };
+		16F12654F964BB47D6824F6F /* Member.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58152ED93A947200688D5596 /* Member.swift */; };
+		1872A73C66BFA6DDA8A8961E /* Lang.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AD764039BD66E1722156603 /* Lang.swift */; };
+		30F07AA4CE91CA79243443B9 /* CookView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4E57DB2EE9B4989351728A0 /* CookView.swift */; };
+		338874213CB8928E5CFBBB06 /* MakerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE0A0CC4CB4366FDA6C6689A /* MakerView.swift */; };
+		3AA83530EEBF6AA929BEF2C9 /* IBMPlexMono-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 4EFE8A168A08F23B8B7FBD1C /* IBMPlexMono-Medium.ttf */; };
+		41AC1E40FA593AB986F622DB /* OFL-IBMPlexMono.txt in Resources */ = {isa = PBXBuildFile; fileRef = 58DF9EC0CD66534B1B431DF5 /* OFL-IBMPlexMono.txt */; };
+		44F16ABA220E6C9F2FD26D0B /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C42AFD0A9624E291D690ADD /* Store.swift */; };
+		5243D28802D1B814E01688E4 /* Scale.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63125F651B5B3FAAB923886F /* Scale.swift */; };
+		54A339219034C4503AAB043B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6A82F36CA5C00F709550DC43 /* Assets.xcassets */; };
+		5DFD96E51CBA7C1E31B4B75E /* Dish.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F70C75ABD852CD684DD4F41 /* Dish.swift */; };
+		61A70EA17A4F460F87E8319B /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26E1CBCB7837AC6176F246BC /* Theme.swift */; };
+		659B724842BEC94DE6813DD9 /* OFL-Archivo.txt in Resources */ = {isa = PBXBuildFile; fileRef = AA75975963F640CA9A3839E6 /* OFL-Archivo.txt */; };
+		6B1790E1BEE51E9767F4BE7A /* libsqlite3.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 2079FB1749344992C378EABC /* libsqlite3.tbd */; };
+		72D19B446D00BFAEA154B043 /* Route.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAFADC12031B7A8DB97EC921 /* Route.swift */; };
+		7D9802769CFE5E699E818FAC /* BrowseScreens.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBFB0359C0227295032A8681 /* BrowseScreens.swift */; };
+		8C90E80DB401ECFB26BCA8A1 /* FactsPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D4A660796EAD36CB72647F7 /* FactsPanel.swift */; };
+		8D6B5173C095B3A686901E96 /* IBMPlexMono-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 54181B8E96803CABC92A4AAB /* IBMPlexMono-SemiBold.ttf */; };
+		924C01AA87215D198D331246 /* Cards.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72495110B274AFEF1FF07D5C /* Cards.swift */; };
+		9733C4D54FD89DCB39D58999 /* CookbooksApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 046BBA008D37BF1474F764E7 /* CookbooksApp.swift */; };
+		991BB1948D4AC5CB965A6460 /* Maker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 350A0D90128BADD51A4DB24C /* Maker.swift */; };
+		A64777A67BD95295180C2EFD /* KitchenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D515627317CD884A427126CA /* KitchenView.swift */; };
+		A7FEECE51E4E02914E2EE57B /* Data in Resources */ = {isa = PBXBuildFile; fileRef = 7D53B528E52F4AF29B219824 /* Data */; };
+		AECD73E2191F80DFF8FDDA37 /* DishView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3A7197C6832742D97E7F8E1 /* DishView.swift */; };
+		CC6CE64658562811B2C1D2EF /* SQLite.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FB54471D1D4D15267053AB1 /* SQLite.swift */; };
+		CCB954669C481BF31E6D3608 /* Facts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08A5CCB9A4E096504FFCEAF7 /* Facts.swift */; };
+		DEC377EF06C97D735AD2633F /* Archivo.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D23C910C58621864152993AC /* Archivo.ttf */; };
+		F727C9E659C4155D5E94B6ED /* Img.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4138FA8AF2BAA298FB96864B /* Img.swift */; };
+		FA2DC3223BCB5469895DB16C /* Account.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7102376D6F8B43CD169C0D25 /* Account.swift */; };
+		FB149116088216C8639B4943 /* IBMPlexMono-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 82185020DF736CD988ED3AEA /* IBMPlexMono-Regular.ttf */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		046BBA008D37BF1474F764E7 /* CookbooksApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CookbooksApp.swift; sourceTree = "<group>"; };
+		08A5CCB9A4E096504FFCEAF7 /* Facts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Facts.swift; sourceTree = "<group>"; };
+		2079FB1749344992C378EABC /* libsqlite3.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libsqlite3.tbd; path = usr/lib/libsqlite3.tbd; sourceTree = SDKROOT; };
+		26E1CBCB7837AC6176F246BC /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		2AD764039BD66E1722156603 /* Lang.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Lang.swift; sourceTree = "<group>"; };
+		2D4A660796EAD36CB72647F7 /* FactsPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FactsPanel.swift; sourceTree = "<group>"; };
+		350A0D90128BADD51A4DB24C /* Maker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Maker.swift; sourceTree = "<group>"; };
+		3C42AFD0A9624E291D690ADD /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
+		4138FA8AF2BAA298FB96864B /* Img.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Img.swift; sourceTree = "<group>"; };
+		4EFE8A168A08F23B8B7FBD1C /* IBMPlexMono-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "IBMPlexMono-Medium.ttf"; sourceTree = "<group>"; };
+		4FB54471D1D4D15267053AB1 /* SQLite.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SQLite.swift; sourceTree = "<group>"; };
+		54181B8E96803CABC92A4AAB /* IBMPlexMono-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "IBMPlexMono-SemiBold.ttf"; sourceTree = "<group>"; };
+		58152ED93A947200688D5596 /* Member.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Member.swift; sourceTree = "<group>"; };
+		58DF9EC0CD66534B1B431DF5 /* OFL-IBMPlexMono.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "OFL-IBMPlexMono.txt"; sourceTree = "<group>"; };
+		63125F651B5B3FAAB923886F /* Scale.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Scale.swift; sourceTree = "<group>"; };
+		6A82F36CA5C00F709550DC43 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		7102376D6F8B43CD169C0D25 /* Account.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Account.swift; sourceTree = "<group>"; };
+		72495110B274AFEF1FF07D5C /* Cards.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cards.swift; sourceTree = "<group>"; };
+		7D53B528E52F4AF29B219824 /* Data */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Data; path = Resources/Data; sourceTree = SOURCE_ROOT; };
+		82185020DF736CD988ED3AEA /* IBMPlexMono-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "IBMPlexMono-Regular.ttf"; sourceTree = "<group>"; };
+		9F70C75ABD852CD684DD4F41 /* Dish.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Dish.swift; sourceTree = "<group>"; };
+		A3A7197C6832742D97E7F8E1 /* DishView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DishView.swift; sourceTree = "<group>"; };
+		AA75975963F640CA9A3839E6 /* OFL-Archivo.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "OFL-Archivo.txt"; sourceTree = "<group>"; };
+		B5BF04E0E7F7A7F813DE7ADE /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		B851958EC3A5C6D185DA79F6 /* Section.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Section.swift; sourceTree = "<group>"; };
+		CAFADC12031B7A8DB97EC921 /* Route.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Route.swift; sourceTree = "<group>"; };
+		D23C910C58621864152993AC /* Archivo.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Archivo.ttf; sourceTree = "<group>"; };
+		D515627317CD884A427126CA /* KitchenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KitchenView.swift; sourceTree = "<group>"; };
+		EBFB0359C0227295032A8681 /* BrowseScreens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowseScreens.swift; sourceTree = "<group>"; };
+		EE0A0CC4CB4366FDA6C6689A /* MakerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MakerView.swift; sourceTree = "<group>"; };
+		F4E57DB2EE9B4989351728A0 /* CookView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CookView.swift; sourceTree = "<group>"; };
+		F7325D36BE7E937F8ADE02C3 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		FBF76703A8453C53C7DBDE3C /* Cookbooks.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Cookbooks.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		FC720C442AE346E7489F830E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6B1790E1BEE51E9767F4BE7A /* libsqlite3.tbd in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		04664B5F8DC8898227B22E16 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				2079FB1749344992C378EABC /* libsqlite3.tbd */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		07674B631016BD90FEAB8F53 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				6A82F36CA5C00F709550DC43 /* Assets.xcassets */,
+				7D53B528E52F4AF29B219824 /* Data */,
+				F7325D36BE7E937F8ADE02C3 /* Info.plist */,
+				D549B16E8A594875C8038362 /* Fonts */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		24C47D7673F2A34FFAB6096F /* Members */ = {
+			isa = PBXGroup;
+			children = (
+				7102376D6F8B43CD169C0D25 /* Account.swift */,
+				58152ED93A947200688D5596 /* Member.swift */,
+			);
+			path = Members;
+			sourceTree = "<group>";
+		};
+		486EF9265C7F8339A16A9B2B /* Screens */ = {
+			isa = PBXGroup;
+			children = (
+				EBFB0359C0227295032A8681 /* BrowseScreens.swift */,
+				F4E57DB2EE9B4989351728A0 /* CookView.swift */,
+				A3A7197C6832742D97E7F8E1 /* DishView.swift */,
+				2D4A660796EAD36CB72647F7 /* FactsPanel.swift */,
+				D515627317CD884A427126CA /* KitchenView.swift */,
+				EE0A0CC4CB4366FDA6C6689A /* MakerView.swift */,
+			);
+			path = Screens;
+			sourceTree = "<group>";
+		};
+		4E28A672D3B95A9E6BC2672D /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				72495110B274AFEF1FF07D5C /* Cards.swift */,
+				B5BF04E0E7F7A7F813DE7ADE /* Components.swift */,
+				CAFADC12031B7A8DB97EC921 /* Route.swift */,
+				26E1CBCB7837AC6176F246BC /* Theme.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		6E007BDEEC15127EA2DB5C49 /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				9F70C75ABD852CD684DD4F41 /* Dish.swift */,
+				08A5CCB9A4E096504FFCEAF7 /* Facts.swift */,
+				4138FA8AF2BAA298FB96864B /* Img.swift */,
+				2AD764039BD66E1722156603 /* Lang.swift */,
+				B851958EC3A5C6D185DA79F6 /* Section.swift */,
+				4FB54471D1D4D15267053AB1 /* SQLite.swift */,
+				3C42AFD0A9624E291D690ADD /* Store.swift */,
+			);
+			path = Data;
+			sourceTree = "<group>";
+		};
+		75397D729BCCE0E9D1A540B7 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				046BBA008D37BF1474F764E7 /* CookbooksApp.swift */,
+				6E007BDEEC15127EA2DB5C49 /* Data */,
+				8E6720933C9A4B1697A9C2A7 /* Maker */,
+				24C47D7673F2A34FFAB6096F /* Members */,
+				486EF9265C7F8339A16A9B2B /* Screens */,
+				4E28A672D3B95A9E6BC2672D /* UI */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		8E6720933C9A4B1697A9C2A7 /* Maker */ = {
+			isa = PBXGroup;
+			children = (
+				350A0D90128BADD51A4DB24C /* Maker.swift */,
+				63125F651B5B3FAAB923886F /* Scale.swift */,
+			);
+			path = Maker;
+			sourceTree = "<group>";
+		};
+		9190B3346EC7E98659AFFDFA /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				FBF76703A8453C53C7DBDE3C /* Cookbooks.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		D0FA23B1E93A9E7CC7907339 = {
+			isa = PBXGroup;
+			children = (
+				07674B631016BD90FEAB8F53 /* Resources */,
+				75397D729BCCE0E9D1A540B7 /* Sources */,
+				04664B5F8DC8898227B22E16 /* Frameworks */,
+				9190B3346EC7E98659AFFDFA /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		D549B16E8A594875C8038362 /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				D23C910C58621864152993AC /* Archivo.ttf */,
+				4EFE8A168A08F23B8B7FBD1C /* IBMPlexMono-Medium.ttf */,
+				82185020DF736CD988ED3AEA /* IBMPlexMono-Regular.ttf */,
+				54181B8E96803CABC92A4AAB /* IBMPlexMono-SemiBold.ttf */,
+				AA75975963F640CA9A3839E6 /* OFL-Archivo.txt */,
+				58DF9EC0CD66534B1B431DF5 /* OFL-IBMPlexMono.txt */,
+			);
+			path = Fonts;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		B0B5CC1B5D8208966CC2B576 /* Cookbooks */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 64FD4A8753DD68612669A250 /* Build configuration list for PBXNativeTarget "Cookbooks" */;
+			buildPhases = (
+				4DB2FA9F0C85A5ADA9626BBB /* Sources */,
+				762FCD168CC04B3E93D6F12E /* Resources */,
+				FC720C442AE346E7489F830E /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Cookbooks;
+			packageProductDependencies = (
+			);
+			productName = Cookbooks;
+			productReference = FBF76703A8453C53C7DBDE3C /* Cookbooks.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		56D9CAA731A5A2948B6C8C92 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					B0B5CC1B5D8208966CC2B576 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 3B4079E51DB7314502C3F217 /* Build configuration list for PBXProject "Cookbooks" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = D0FA23B1E93A9E7CC7907339;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 9190B3346EC7E98659AFFDFA /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B0B5CC1B5D8208966CC2B576 /* Cookbooks */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		762FCD168CC04B3E93D6F12E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DEC377EF06C97D735AD2633F /* Archivo.ttf in Resources */,
+				54A339219034C4503AAB043B /* Assets.xcassets in Resources */,
+				A7FEECE51E4E02914E2EE57B /* Data in Resources */,
+				3AA83530EEBF6AA929BEF2C9 /* IBMPlexMono-Medium.ttf in Resources */,
+				FB149116088216C8639B4943 /* IBMPlexMono-Regular.ttf in Resources */,
+				8D6B5173C095B3A686901E96 /* IBMPlexMono-SemiBold.ttf in Resources */,
+				659B724842BEC94DE6813DD9 /* OFL-Archivo.txt in Resources */,
+				41AC1E40FA593AB986F622DB /* OFL-IBMPlexMono.txt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4DB2FA9F0C85A5ADA9626BBB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FA2DC3223BCB5469895DB16C /* Account.swift in Sources */,
+				7D9802769CFE5E699E818FAC /* BrowseScreens.swift in Sources */,
+				924C01AA87215D198D331246 /* Cards.swift in Sources */,
+				0CFD6A0A7869B021D1617E8B /* Components.swift in Sources */,
+				30F07AA4CE91CA79243443B9 /* CookView.swift in Sources */,
+				9733C4D54FD89DCB39D58999 /* CookbooksApp.swift in Sources */,
+				5DFD96E51CBA7C1E31B4B75E /* Dish.swift in Sources */,
+				AECD73E2191F80DFF8FDDA37 /* DishView.swift in Sources */,
+				CCB954669C481BF31E6D3608 /* Facts.swift in Sources */,
+				8C90E80DB401ECFB26BCA8A1 /* FactsPanel.swift in Sources */,
+				F727C9E659C4155D5E94B6ED /* Img.swift in Sources */,
+				A64777A67BD95295180C2EFD /* KitchenView.swift in Sources */,
+				1872A73C66BFA6DDA8A8961E /* Lang.swift in Sources */,
+				991BB1948D4AC5CB965A6460 /* Maker.swift in Sources */,
+				338874213CB8928E5CFBBB06 /* MakerView.swift in Sources */,
+				16F12654F964BB47D6824F6F /* Member.swift in Sources */,
+				72D19B446D00BFAEA154B043 /* Route.swift in Sources */,
+				CC6CE64658562811B2C1D2EF /* SQLite.swift in Sources */,
+				5243D28802D1B814E01688E4 /* Scale.swift in Sources */,
+				046552374EC2BF37B506FC2A /* Section.swift in Sources */,
+				44F16ABA220E6C9F2FD26D0B /* Store.swift in Sources */,
+				61A70EA17A4F460F87E8319B /* Theme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		048291B2C147BCE8A4B56986 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		40ACF178AC255654DE7280FA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Resources/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.decentespresso.cookbooks;
+				PRODUCT_MODULE_NAME = Cookbooks;
+				PRODUCT_NAME = "Decent Cookbooks";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = YES;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2,6";
+			};
+			name = Debug;
+		};
+		85A32E00F65C64A06AE1457E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		870890462587AF365FA9B6AC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Resources/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.decentespresso.cookbooks;
+				PRODUCT_MODULE_NAME = Cookbooks;
+				PRODUCT_NAME = "Decent Cookbooks";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = YES;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2,6";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		3B4079E51DB7314502C3F217 /* Build configuration list for PBXProject "Cookbooks" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				048291B2C147BCE8A4B56986 /* Debug */,
+				85A32E00F65C64A06AE1457E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		64FD4A8753DD68612669A250 /* Build configuration list for PBXNativeTarget "Cookbooks" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				40ACF178AC255654DE7280FA /* Debug */,
+				870890462587AF365FA9B6AC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 56D9CAA731A5A2948B6C8C92 /* Project object */;
+}

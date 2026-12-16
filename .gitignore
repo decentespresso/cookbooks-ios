@@ -1,0 +1,10 @@
+build/
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+DerivedData/
+.DS_Store
+scripts/winid
+build-sim
+Resources/Data/
+build-ios/
+build-mac/
