@@ -68,8 +68,36 @@ struct MakerView: View {
 	}
 
 	@ViewBuilder private var left: some View {
-		if maker.phase == .connect { connectRow } else { box }
+		if maker.phase == .choose { choosePanel } else if maker.phase == .connect { connectRow } else { box }
 		if !maker.final.isEmpty { finalPanel }
+	}
+
+	// MARK: buy or make (#mkChoose)
+
+	/// each spice mix that can be bought ready-made: "I have it" or "Make it fresh", then Start
+	private var choosePanel: some View {
+		VStack(alignment: .leading, spacing: 18) {
+			ForEach(maker.dish.choices) { c in
+				VStack(alignment: .leading, spacing: 10) {
+					Text(c.ask).font(Theme.sans(17, .semibold)).foregroundStyle(Theme.ink).fixedSize(horizontal: false, vertical: true)
+					ViewThatFits(in: .horizontal) {
+						HStack(spacing: 10) { pickButtons(c) }
+						VStack(alignment: .leading, spacing: 10) { pickButtons(c) }
+					}
+				}
+			}
+			HStack(spacing: 10) {
+				Button { dismiss() } label: { Text(T("Cancel")) }.buttonStyle(MakerButton(kind: .ghost))
+				Button { maker.choose() } label: { Text(T("Start") + " →") }.buttonStyle(MakerButton(kind: .go))
+			}
+		}
+		.padding(18)
+		.overlay(RoundedRectangle(cornerRadius: 12).stroke(Theme.line))
+	}
+	@ViewBuilder private func pickButtons(_ c: Dish.Choice) -> some View {
+		let buy = maker.picks[c.no] ?? false
+		Button { maker.picks[c.no] = true } label: { Text(c.buy) }.buttonStyle(ChoiceButton(on: buy))
+		Button { maker.picks[c.no] = false } label: { Text(c.make) }.buttonStyle(ChoiceButton(on: !buy))
 	}
 
 	// MARK: connect
@@ -264,6 +292,19 @@ struct MakerView: View {
 			Spacer(minLength: 0)
 		}
 		.padding(.vertical, 11).padding(.horizontal, 14)
+	}
+}
+
+/// a buy-or-make answer: the picked one outlined in the accent colour
+struct ChoiceButton: ButtonStyle {
+	let on: Bool
+	func makeBody(configuration: Configuration) -> some View {
+		configuration.label
+			.font(Theme.sans(14.7, .semibold)).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+			.foregroundStyle(on ? Theme.acc : Theme.soft)
+			.padding(.horizontal, 16).padding(.vertical, 11)
+			.background(on ? Theme.acc.opacity(0.08) : Theme.line2.opacity(configuration.isPressed ? 0.7 : 1), in: RoundedRectangle(cornerRadius: 10))
+			.overlay(RoundedRectangle(cornerRadius: 10).stroke(on ? Theme.acc : .clear, lineWidth: 1.5))
 	}
 }
 

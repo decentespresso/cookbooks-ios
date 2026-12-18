@@ -4,6 +4,23 @@ import SwiftUI
 struct CookbooksApp: App {
 	init() {
 		Lang.start()
+		#if DEBUG
+		// checks against the site: -dumpdishes <file of names> writes each dish's ingredient order, method
+		// and scale walk to /tmp/cookbooks-dump.json, then quits
+		if let f = UserDefaults.standard.string(forKey: "dumpdishes"), let names = try? String(contentsOfFile: f, encoding: .utf8) {
+			var out: [[String: Any]] = []
+			for n in names.split(separator: "\n").map(String.init) where !n.isEmpty {
+				guard let d = Dish.load(n) else { out.append(["name": n, "missing": true]); continue }
+				let list = d.blocks.flatMap { b -> [String] in
+					switch b { case .card(let m): return ["#\(m.no)"]; case .rows(let r): return r.map { "\($0.step.so)" } }
+				}
+				let mk = d.makerSteps.map { m -> [String: Any] in ["label": m.labelPrep, "part": m.part, "g": m.grams, "qty": m.gmax.map { T("up to {g} g", ["g": Store.g($0)]) } ?? m.qty, "gmax": m.gmax ?? 0, "do": m.isDo, "alt": m.alt ?? ""] }
+				out.append(["name": n, "list": list, "method": d.method.map(\.text), "maker": mk, "choices": d.choices.map { ["no": $0.no, "ask": $0.ask, "buy": $0.buy] }])
+			}
+			if let data = try? JSONSerialization.data(withJSONObject: out, options: [.prettyPrinted]) { try? data.write(to: URL(fileURLWithPath: "/tmp/cookbooks-dump.json")) }
+			exit(0)
+		}
+		#endif
 		KitchenIndex.warm()
 	}
 	var body: some Scene {

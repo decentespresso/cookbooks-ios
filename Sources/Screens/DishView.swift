@@ -89,15 +89,20 @@ private struct DishPage: View {
 		.padding(.top, 4)
 	}
 	/// .rmarks: Like and Made
+	/// side by side when they fit, else one under the other (a phone: John, 2026-12-18); a label never wraps
 	private var marks: some View {
-		HStack(spacing: 8) {
-			markButton(T("Like"), icon: member.isLiked(dish.dk) ? "heart.fill" : "heart", on: member.isLiked(dish.dk)) { member.toggleLiked(dish.dk) }
-			markButton(T("Made"), icon: "checkmark", on: member.isMade(dish.dk)) { member.toggleMade(dish.dk) }
+		ViewThatFits(in: .horizontal) {
+			HStack(spacing: 8) { markButtons }
+			VStack(alignment: .leading, spacing: 8) { markButtons }
 		}
+	}
+	@ViewBuilder private var markButtons: some View {
+		markButton(T("Like"), icon: member.isLiked(dish.dk) ? "heart.fill" : "heart", on: member.isLiked(dish.dk)) { member.toggleLiked(dish.dk) }
+		markButton(T("Made"), icon: "checkmark", on: member.isMade(dish.dk)) { member.toggleMade(dish.dk) }
 	}
 	private func markButton(_ label: String, icon: String, on: Bool, _ act: @escaping () -> Void) -> some View {
 		Button(action: act) {
-			HStack(spacing: 6) { Image(systemName: icon).font(.system(size: 12, weight: .bold)); Text(label) }
+			HStack(spacing: 6) { Image(systemName: icon).font(.system(size: 12, weight: .bold)); Text(label).lineLimit(1).fixedSize() }
 				.font(Theme.sans(13.5, .medium)).foregroundStyle(on ? .white : Theme.soft)
 				.padding(.horizontal, 11).padding(.vertical, 6)
 				.background(on ? Theme.acc : Color.clear, in: Capsule())
@@ -154,13 +159,17 @@ private struct DishPage: View {
 	// MARK: ingredients
 
 	private var ingredients: some View {
+		// one list in the method's order: each spice-mix card where the method first uses it, the other rows between
 		VStack(alignment: .leading, spacing: 0) {
-			ForEach(dish.masalas) { m in MasalaCard(masala: m, facts: facts).padding(.top, 30) }
-			if !dish.others.isEmpty {
-				VStack(alignment: .leading, spacing: 0) {
-					H2(dish.masalas.isEmpty ? T("Ingredients") : T("Everything else"))
-					ForEach(Array(dish.others.enumerated()), id: \.element.so) { i, s in RecipeRow(n: i + 1, step: s, facts: facts) }
-				}.padding(.top, 34)
+			H2(T("Ingredients")).padding(.top, 34)
+			ForEach(dish.blocks) { b in
+				switch b {
+				case .card(let m): MasalaCard(masala: m, facts: facts).padding(.vertical, 14)
+				case .rows(let r):
+					VStack(alignment: .leading, spacing: 0) {
+						ForEach(r, id: \.step.so) { x in RecipeRow(n: x.n, step: x.step, facts: facts) }
+					}
+				}
 			}
 		}
 	}
@@ -313,6 +322,11 @@ struct MasalaCard: View {
 					Text("\(Store.g(total)) g").font(Theme.mono(14, .medium)).foregroundStyle(Theme.acc)
 				}
 				if !masala.when.isEmpty { Text(masala.when).font(Theme.sans(14)).foregroundStyle(Theme.soft).fixedSize(horizontal: false, vertical: true) }
+				// a mix that can be bought ready-made (the scale plan's "ready")
+				if let own = masala.own {
+					Text(T("Or use {g} of your own {name}.", ["g": Store.g(total) + " g", "name": T(own)]))
+						.font(Theme.sans(14, .medium)).foregroundStyle(Theme.acc).fixedSize(horizontal: false, vertical: true)
+				}
 			}
 			.padding(14)
 			ForEach(Array(masala.rows.enumerated()), id: \.element.so) { i, s in

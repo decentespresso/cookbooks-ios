@@ -9,7 +9,7 @@ import SwiftUI
 /// the target vs what went in. The grams follow the dish page (its facts panel, serves box and swaps).
 @MainActor
 final class Maker: ObservableObject {
-	enum Phase { case connect, tare, step, done }
+	enum Phase { case choose, connect, tare, step, done }
 	enum Kind { case info, success, warn, error }
 	struct FinalRow: Identifiable { let id = UUID(); let label: String; let value: String; var ok: Bool? = nil }
 	/// one line as the maker weighs it
@@ -20,11 +20,18 @@ final class Maker: ObservableObject {
 		let qty: String
 		let grams: Double
 		let pic: Picture?
+		/// an instruction (Blend, Mix): the label says it in full; press Next when it's done
+		var isDo = false
+		var alt: String? = nil
 		var weighed: Bool { grams > 0 }
 	}
 
 	let dish: Dish
-	let lines: [Line]
+	/// every step of the plan; lines are the ones for the picks (buy or make each spice mix)
+	private let allLines: [Line]
+	@Published private(set) var lines: [Line]
+	/// a spice mix that can be bought ready-made: buy or make, per mix number
+	@Published var picks: [Int: Bool] = [:]
 	private let scale = Scale.shared
 
 	@Published private(set) var phase: Phase = .connect
@@ -65,23 +72,42 @@ final class Maker: ObservableObject {
 
 	init(dish: Dish, facts: Facts) {
 		self.dish = dish
-		lines = dish.makerSteps.map { m in
-			let st = dish.steps.first { $0.so == m.so }
+		let all = dish.makerSteps.map { m in
+			let st = m.so.flatMap { so in dish.steps.first { $0.so == so } }
 			let sw = st.flatMap { facts.swap(for: $0) }
-			let g = st.map { facts.grams($0, m.grams) } ?? m.grams
+			let g = st.map { facts.grams($0, m.grams) } ?? m.grams * facts.f
+			// a range (an estimated salt amount): weigh the low end, say how far to go
+			let qty = m.gmax.map { mx in T("up to {g} g", ["g": Store.g(st.map { s in facts.grams(s, mx) } ?? mx * facts.f)]) } ?? m.qty
 			return Line(id: m.n, label: sw.map { Store.cap($0.name) + " (" + T("instead of {name}", ["name": st!.label.en]) + ")" } ?? m.labelPrep,
-						part: m.part, qty: m.qty, grams: g, pic: sw?.pic ?? m.pic)
+						part: m.part, qty: qty, grams: g, pic: sw?.pic ?? m.pic, isDo: m.isDo, alt: m.alt)
 		}
+		allLines = all
+		lines = all.filter { $0.alt == nil }
+		// the default is "I have it" when My Kitchen has it
+		let have = Set(Member.shared.have.map { $0.lowercased() })
+		for c in dish.choices { picks[c.no] = have.contains(c.have.lowercased()) }
+		if !dish.choices.isEmpty { phase = .choose } else { lines = all }
+	}
+	/// walk only the chosen way's steps (alt "r1" when buying mix 1, "f1" when making it)
+	func choose() {
+		lines = allLines.filter { l in
+			guard let a = l.alt, let no = Int(a.dropFirst()) else { return true }
+			return (picks[no] ?? false) == (a.first == "r")
+		}
+		phase = .connect
+		open()
 	}
 
 	// MARK: lifecycle
 
 	func open() {
+		if phase == .choose { return }
 		scale.onWeight = { [weak self] w in self?.setWeight(w) }
 		if scale.connected { startMaking() } else { viewPreconnect() }
 	}
 	func close() { scale.onWeight = nil; reset() }
 	func scaleChanged(_ s: Scale.State) {
+		if phase == .choose { return }
 		if s == .connected { if phase == .connect { startMaking() } }
 		else if phase != .connect { viewPreconnect() }
 	}
@@ -185,6 +211,8 @@ final class Maker: ObservableObject {
 		if s.weighed {
 			say(T("Add {g}g", ["g": f1(s.grams)]) + (s.qty.isEmpty ? "" : " (\(s.qty))"), .info)
 			whenZero { [weak self] in if self?.idx == i { self?.startDose(s.grams) } }
+		} else if s.isDo {
+			say(T("Press Next when it's done."), .info)
 		} else {
 			say(T("{action}, then press Next.", ["action": T("Add") + (s.qty.isEmpty ? "" : " " + s.qty)]), .info)
 		}

@@ -31,9 +31,11 @@ enum Store {
 	}
 	/// grams for display (cb_g): one decimal under 5 g, whole grams above
 	static func g(_ g: Double) -> String {
-		if g >= 5 { return String(Int(g.rounded())) }
-		let r = (g * 10).rounded() / 10
-		return r == r.rounded() ? String(Int(r)) : String(format: "%.1f", r)
+		// as the site's cb_g: printf rounding (6.5 -> "6"), so the app and the site show the same grams
+		if g >= 5 { return String(format: "%.0f", g) }
+		var t = String(format: "%.1f", g)
+		if t.hasSuffix(".0") { t.removeLast(2) }
+		return t
 	}
 	/// 1.5 -> 1½, 0.25 -> ¼ (cb_bookqty's fractions)
 	private static func frac(_ x: Double) -> String {

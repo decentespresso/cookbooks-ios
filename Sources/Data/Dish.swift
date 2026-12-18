@@ -12,9 +12,17 @@ struct Dish {
 	let page: Int?
 	let photo: Picture?
 	let steps: [Step]
+	/// the spice-mix cards (a mix of one spice is no card: its line is an ordinary row)
 	let masalas: [Masala]
-	/// the rows on no masala card
+	/// the rows on no masala card, in the method's order
 	let others: [Step]
+	/// the ingredient list as the site draws it (cb_dish): one list in the method's order, each card
+	/// where the method first uses the mix, the other rows between
+	let blocks: [Block]
+	/// the scale walk (cb_dish's mksteps): from the dish's scale plan when it has one
+	let makerSteps: [MakerStep]
+	/// a spice mix that can be bought ready-made: the maker asks first (buy it or make it)
+	let choices: [Choice]
 	let method: [MethodStep]
 	let versions: [(name: String, sub: String, page: Int)]
 	let similar: [Similar]
@@ -65,6 +73,22 @@ struct Dish {
 		let total: Double
 		/// the method steps (1-based) it is made for
 		let forSteps: [Int]
+		/// the ready-made one the scale plan offers instead ("Or use 12 g of your own garam masala.")
+		var own: String? = nil
+		var id: Int { no }
+	}
+	enum Block: Identifiable {
+		case card(Masala)
+		case rows([(n: Int, step: Step)])
+		var id: String {
+			switch self { case .card(let m): return "m\(m.no)"; case .rows(let r): return "r\(r.first?.step.so ?? 0)" }
+		}
+	}
+	struct Choice: Identifiable {
+		let no: Int
+		/// the ready-made ingredient (matched against My Kitchen)
+		let have: String
+		let ask, buy, make: String
 		var id: Int { no }
 	}
 	struct MethodStep: Identifiable {
@@ -138,15 +162,27 @@ struct Dish {
 			if let r = when.range(of: "steps?\\s[\\d ,and&]+", options: [.regularExpression, .caseInsensitive]) {
 				forSteps = when[r].split { !$0.isNumber }.compactMap { Int($0) }
 			}
-			masalas.append(Masala(no: m.i(0), name: m.s(1), when: Store.cap(when), finish: m.s(3), rows: rows, total: rows.reduce(0) { $0 + ($1.grams ?? 0) }, forSteps: forSteps))
+			let own = db.rows("""
+				SELECT i.name FROM scale_plan p JOIN ingredient i ON i.ingredient_id = p.ingredient_id
+				WHERE p.dish_id=?1 AND p.kind='ready' AND p.masala_no=?2 LIMIT 1
+				""", id, m.i(0)).first?.s(0)
+			masalas.append(Masala(no: m.i(0), name: m.s(1), when: Store.cap(when), finish: m.s(3), rows: rows, total: rows.reduce(0) { $0 + ($1.grams ?? 0) },
+				forSteps: forSteps, own: own))
 		}
-		let mnos = Set(masalas.map(\.no))
-		let others = steps.filter { !($0.stage == "masala" && $0.masalaNo.map { mnos.contains($0) } == true) }
-		// each method step names the rows it mentions (cb_step_mentions)
+		let htexts = db.rows("SELECT text FROM howto WHERE dish_id=?1 ORDER BY sortorder", id).map { $0.s(0) }
+		let blocks = listBlocks(steps, masalas, htexts)
+		let cards = masalas.filter { $0.rows.count >= 2 }
+		let others = blocks.flatMap { b -> [Step] in if case .rows(let r) = b { return r.map(\.step) }; return [] }
+		// each method step names the rows it mentions (cb_step_mentions); "salt to taste" says the
+		// estimated range (admin/india_cookbook_salt.py): the dish's estimated salt lines, in order
 		let names = steps.compactMap { s -> (Int, String)? in let n = s.ing.isEmpty ? s.uses : s.ing; return n.isEmpty ? nil : (s.so, n) }
-		let method = db.rows("SELECT text FROM howto WHERE dish_id=?1 ORDER BY sortorder", id).enumerated().map { i, r in
-			MethodStep(n: i + 1, text: r.s(0), sos: Set(names.filter { mentions(r.s(0), $0.1) }.map(\.0)))
+		let salts = steps.filter { $0.kind == "salt" && $0.estimate && $0.gmax != nil && $0.grams != nil }.map { ($0.grams!, $0.gmax!) }
+		var salti = 0
+		let method = htexts.enumerated().map { i, raw in
+			let text = saltRanges(raw, salts, &salti)
+			return MethodStep(n: i + 1, text: text, sos: Set(names.filter { mentions(text, $0.1) }.map(\.0)))
 		}
+		let (msteps, choices) = planSteps(id, steps, masalas)
 		let versions = db.rows("""
 			SELECT DISTINCT d.name, coalesce(d.subtitle,''), d.page FROM dish_variant v JOIN dish_variant w USING(variant_group)
 			JOIN dish d ON d.dish_id=w.dish_id WHERE v.dish_id=?1 AND w.dish_id<>?1 ORDER BY d.page
@@ -182,23 +218,114 @@ struct Dish {
 		}
 		return Dish(id: id, name: name, subtitle: d.s(0), chapter: d.s(1), kind: d.s(2), origin: d.s(3), prepTime: d.s(4), cookTime: d.s(5),
 			serves: d.s(6), makes: d.s(7), description: d.s(11), book: d.s(13), heat: d.i(8), veg: d.i(9) != 0, page: d[10].isNull ? nil : d.i(10),
-			photo: Picture(d.s(12), thumb: false), steps: steps, masalas: masalas, others: others, method: method, versions: versions, similar: similar,
+			photo: Picture(d.s(12), thumb: false), steps: steps, masalas: cards, others: others, blocks: blocks, makerSteps: msteps, choices: choices, method: method, versions: versions, similar: similar,
 			vegan: vegan, vegSwaps: vegSwaps, subsFor: subsFor.map { (iid: $0.0, name: $0.1, pic: $0.2, subs: $0.3) },
 			nut: d.s(2) == "dish" ? nutRows(id) : [], feedsMain: d.d(14) ?? 4, feedsSide: d.d(15) ?? 6)
 	}
 
 	/// does a method step mention this ingredient (cb_step_mentions): its name or plural, else its last
 	/// word unless that word is too general to say which ingredient it is
-	static func mentions(_ text: String, _ name: String) -> Bool {
-		let t = text.lowercased()
+	static func mentions(_ text: String, _ name: String) -> Bool { mentionAt(text, name) >= 0 }
+	/// where in a method step an ingredient is first named (cb_mention_at): its name or plural, its
+	/// English name, or for a long name its last word ("chops" for lamb chop); -1 if not at all
+	static func mentionAt(_ text: String, _ name: String) -> Int {
+		let t = text.lowercased() as NSString
 		func forms(_ n: String) -> [String] {
 			[n, n + "s", n + "es", n.replacingOccurrences(of: "y$", with: "ies", options: .regularExpression), n.replacingOccurrences(of: "f$", with: "ves", options: .regularExpression)]
 		}
-		func has(_ f: String) -> Bool { t.range(of: "\\b" + NSRegularExpression.escapedPattern(for: f) + "\\b", options: .regularExpression) != nil }
-		for n in [name.lowercased(), Store.en(name).lowercased()] { for f in forms(n) where has(f) { return true } }
+		func at(_ fs: [String]) -> Int {
+			var best = -1
+			for f in Set(fs) where !f.isEmpty {
+				let r = t.range(of: "\\b" + NSRegularExpression.escapedPattern(for: f) + "\\b", options: .regularExpression)
+				if r.location != NSNotFound && (best < 0 || r.location < best) { best = r.location }
+			}
+			return best
+		}
+		let a = at([name.lowercased(), Store.en(name).lowercased()].flatMap(forms))
+		if a >= 0 { return a }
 		let head = name.lowercased().split(separator: " ").last.map(String.init) ?? ""
-		if head.count < 4 || ["powder", "paste", "seed", "seeds", "leaf", "leaves", "juice", "sauce", "stock", "water", "flour", "masala"].contains(head) { return false }
-		return forms(head).contains(where: has)
+		if head.count < 4 || ["powder", "paste", "seed", "seeds", "leaf", "leaves", "juice", "sauce", "stock", "water", "flour", "masala", "purée", "puree",
+							  "pulp", "extract", "essence", "wedge", "wedges", "slice", "slices"].contains(head) { return -1 }
+		return at(forms(head))
+	}
+
+	/// "salt to taste" -> "salt to taste (typically 8–12 g)", one estimated salt line per mention (the last repeats)
+	static func saltRanges(_ text: String, _ salts: [(Double, Double)], _ salti: inout Int) -> String {
+		guard !salts.isEmpty, let re = try? NSRegularExpression(pattern: "\\b(salt)(,)? to taste\\b(?!\u{00a0}\\()", options: .caseInsensitive) else { return text }
+		var out = text
+		while let m = re.firstMatch(in: out, range: NSRange(location: 0, length: (out as NSString).length)) {
+			let (lo, hi) = salts[min(salti, salts.count - 1)]
+			salti += 1
+			let ns = out as NSString
+			out = ns.replacingCharacters(in: m.range, with: ns.substring(with: m.range(at: 1)) + " to taste\u{00a0}(" + T("typically") + " " + Store.g(lo) + "–" + Store.g(hi) + " g)")
+		}
+		return out
+	}
+
+	/// the ingredient list in the method's order (cb_dish, John 2026-12-17): each row by the first method
+	/// step that names it, then where in that step; rows the method never names last, in the book's order.
+	/// A card goes where the method names the mix, or at the step its note gives, whichever is first, else
+	/// where its first spice is named. The meat, poultry or fish comes straight after the last marinade line.
+	static func listBlocks(_ steps: [Step], _ masalas: [Masala], _ htexts: [String]) -> [Block] {
+		func lt(_ a: [Int], _ b: [Int]) -> Bool { a[0] != b[0] ? a[0] < b[0] : a[1] < b[1] }
+		let byso = Dictionary(uniqueKeysWithValues: steps.map { ($0.so, $0) })
+		func firstAt(_ nm: String) -> [Int]? {
+			for (i, ht) in htexts.enumerated() { let a = mentionAt(ht, nm); if a >= 0 { return [i + 1, a] } }
+			return nil
+		}
+		var keyed: [([Int], Int)] = steps.map { s in
+			let nm = s.ing.isEmpty ? s.uses : s.ing
+			if !nm.isEmpty, let k = firstAt(nm) { return (k + [s.so], s.so) }
+			return ([9999, 0, s.so], s.so)
+		}
+		let cards = Dictionary(uniqueKeysWithValues: masalas.filter { $0.rows.count >= 2 }.map { ($0.no, $0) })
+		var mixkey: [Int: [Int]] = [:]
+		for m in masalas {
+			var key = firstAt(m.name).map { $0 + [0] }
+			if let st = m.forSteps.min(), key == nil || st < key![0] { key = [st, -1, 0] }
+			if key == nil {
+				for (k, so) in keyed where so > 0 && byso[so]?.stage == "masala" && byso[so]?.masalaNo == m.no {
+					if key == nil || lt(k, key!) { key = k }
+				}
+			}
+			guard let key else { continue }
+			mixkey[m.no] = key
+			if cards[m.no] != nil { keyed.append((key, -m.no)) }
+		}
+		// a one-spice "mix" the method names only by the mix: the mix's place
+		keyed = keyed.map { k, so in
+			if so > 0, k[0] == 9999, let s = byso[so], s.stage == "masala", let no = s.masalaNo, let mk = mixkey[no] { return ([mk[0], mk[1], so], so) }
+			return (k, so)
+		}
+		var mlast: [Int]? = nil
+		for (k, so) in keyed where so > 0 && byso[so]?.stage == "marinade" { if mlast == nil || lt(mlast!, k) { mlast = k } }
+		if let ml = mlast {
+			keyed = keyed.map { k, so in
+				if so > 0, let s = byso[so], ["meat", "poultry", "fish", "seafood"].contains(s.kind), s.stage != "marinade", lt(k, ml) { return ([ml[0], ml[1] + 1, so], so) }
+				return (k, so)
+			}
+		}
+		let order = keyed.enumerated().sorted { a, b in
+			let x = a.element.0, y = b.element.0
+			for i in 0..<3 where x[i] != y[i] { return x[i] < y[i] }
+			return a.offset < b.offset
+		}.map(\.element.1)
+		var blocks: [Block] = [], run: [(n: Int, step: Step)] = [], placed = Set<Int>(), k = 0
+		func card(_ no: Int) {
+			guard !placed.contains(no), let m = cards[no] else { return }
+			placed.insert(no)
+			if !run.isEmpty { blocks.append(.rows(run)); run = [] }
+			blocks.append(.card(m))
+		}
+		for so in order {
+			if so < 0 { card(-so); continue }
+			guard let s = byso[so] else { continue }
+			if s.stage == "masala", let no = s.masalaNo, cards[no] != nil { card(no); continue }
+			k += 1
+			run.append((n: k, step: s))
+		}
+		if !run.isEmpty { blocks.append(.rows(run)) }
+		return blocks
 	}
 
 	// MARK: the facts panel's rows (cb_nut_json, cb_recipe_nut)
@@ -285,29 +412,73 @@ struct Dish {
 
 	// MARK: the scale
 
-	/// the scale walk (cb_dish's mksteps): every line in the book's order; a line with grams is weighed,
-	/// the rest (salt to taste, 2 green chillies) is "add, then Next"
+	/// one step of the scale walk: a line to weigh (or add: salt to taste), an instruction (Blend, Mix:
+	/// press Next when it's done), or a bought spice mix. alt "f1" is walked only when making mix 1
+	/// fresh, "r1" only when using a ready-made one
 	struct MakerStep: Identifiable {
 		let n: Int
-		let so: Int
+		/// the recipe row it weighs (nil: an instruction, or a bought mix)
+		let so: Int?
 		let label: String
 		let labelPrep: String
 		let qty: String
 		let grams: Double
+		/// a range (an estimated salt amount): the scale weighs the low end and says how far to go
+		let gmax: Double?
 		let pic: Picture?
 		let part: String
+		var isDo = false
+		var alt: String? = nil
 		var id: Int { n }
 	}
-	var makerSteps: [MakerStep] {
+
+	private static func makerStep(_ n: Int, _ s: Step, _ part: String) -> MakerStep? {
+		let ing = s.ing.isEmpty ? s.uses : s.ing
+		if ing.isEmpty { return nil }
+		let lbl = Store.labelText(ing, s.ing.isEmpty ? "" : s.indian)
+		let g = s.grams ?? 0
+		var qty = ["g", "kg"].contains(s.unit) ? "" : s.bookQty
+		if g <= 0 && qty.isEmpty { qty = T("to taste") }
+		return MakerStep(n: n, so: s.so, label: lbl, labelPrep: s.prep.isEmpty ? lbl : "\(lbl), \(T(s.prep))", qty: qty, grams: g,
+						 gmax: g > 0 && qty.isEmpty ? s.gmax : nil, pic: s.pic, part: part)
+	}
+
+	/// the scale walk (cb_dish's mksteps). A dish with a scale plan (the scale_plan table) is walked the
+	/// way it's cooked: grouped by bowl, with instruction steps between and a bought spice mix as a choice;
+	/// otherwise every line in the book's order
+	static func planSteps(_ id: Int, _ steps: [Step], _ masalas: [Masala]) -> ([MakerStep], [Choice]) {
 		let mnames = Dictionary(uniqueKeysWithValues: masalas.map { ($0.no, $0.name) })
-		var out: [MakerStep] = []
+		let byso = Dictionary(uniqueKeysWithValues: steps.map { ($0.so, $0) })
+		var out: [MakerStep] = [], choices: [Choice] = []
+		let plan = Store.db.rows("""
+			SELECT p.grp, p.kind, p.step_so, p.verb, p.text, p.masala_no, p.alt, p.grams, i.name, i.indian, i.image
+			FROM scale_plan p LEFT JOIN ingredient i ON i.ingredient_id = p.ingredient_id WHERE p.dish_id=?1 ORDER BY p.sortorder
+			""", id)
+		if !plan.isEmpty {
+			for p in plan {
+				let part = T(p.s(0))
+				let mno = p[5].isNull ? 0 : p.i(5)
+				let alt = p.s(6).isEmpty ? nil : String(p.s(6).prefix(1)) + "\(mno)"
+				switch p.s(1) {
+				case "weigh":
+					guard !p[2].isNull, let s = byso[p.i(2)], var m = makerStep(out.count, s, part) else { continue }
+					m.alt = alt; out.append(m)
+				case "do":
+					out.append(MakerStep(n: out.count, so: nil, label: T(p.s(4)), labelPrep: T(p.s(4)), qty: "", grams: 0, gmax: nil, pic: nil, part: part,
+										 isDo: true, alt: alt))
+				case "ready":
+					let rn = p.s(8), g = p.d(7) ?? 0
+					let lbl = Store.labelText(rn, p.s(9))
+					out.append(MakerStep(n: out.count, so: nil, label: lbl, labelPrep: lbl, qty: "", grams: g, gmax: nil, pic: Picture(p.s(10)), part: part, alt: alt))
+					let mname = mnames[mno] ?? rn
+					choices.append(Choice(no: mno, have: rn, ask: T("{name}: ready-made or make it?", ["name": T(mname)]),
+										  buy: T("I have {name} ({g} g)", ["name": T(rn), "g": Store.g(g)]), make: T("Make it fresh, as the book does")))
+				default: continue
+				}
+			}
+			return (out, choices)
+		}
 		for s in steps {
-			let ing = s.ing.isEmpty ? s.uses : s.ing
-			if ing.isEmpty { continue }
-			let lbl = Store.labelText(ing, s.ing.isEmpty ? "" : s.indian)
-			let g = s.grams ?? 0
-			var qty = ["g", "kg"].contains(s.unit) ? "" : s.bookQty
-			if g <= 0 && qty.isEmpty { qty = T("to taste") }
 			let part: String
 			switch s.stage {
 			case "masala": part = s.masalaNo.flatMap { mnames[$0] } ?? T(s.kind)
@@ -315,8 +486,8 @@ struct Dish {
 			case "garnish": part = T("Garnish")
 			default: part = T(s.kind)
 			}
-			out.append(MakerStep(n: out.count, so: s.so, label: lbl, labelPrep: s.prep.isEmpty ? lbl : "\(lbl), \(T(s.prep))", qty: qty, grams: g, pic: s.pic, part: part))
+			if let m = makerStep(out.count, s, part) { out.append(m) }
 		}
-		return out
+		return (out, [])
 	}
 }
